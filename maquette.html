@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clozy — Maquette visuelle UX (Phase Idéation T7)</title>
+<link rel="icon" href="showcase/img/logo-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium, tender — a stylist friend, not a shop.
+   IDEA: a frosted dressing-room mirror; garments float on silk.
+   PICTURE: the phone itself, outfits as a swipeable flat-lay on tinted silk.
+   COLOUR and TYPE: Clozy charter — slate, deep navy, warm sand, blush & lavender halos; Plus Jakarta Sans + Inter, Instrument Serif for moments.
+   LAYOUT: demo path left, phone centre, presenter notes right; phone goes full-bleed on mobile. */
+:root{
+  --navy:#1B2B3A;--slate:#4A667A;--slate-d:#384F60;--sand:#D8C7B4;--sand-d:#B79C7E;
+  --blush:#F6E2E8;--lav:#E2D8F3;--silk:#F9F7F4;--sage:#6E8F7A;--sage-d:#4B6956;
+  --amber:#B85D24;--rose:#A63A50;--line:rgba(27,43,58,.09);
+  --glass:rgba(255,255,255,.72);--shadow:0 10px 30px rgba(27,43,58,.08);
+  --stage:#ECE8E2;--stage-ink:#1B2B3A;--stage-mute:#4A667A;--panel:rgba(255,255,255,.55);
+  color-scheme:light;
+}
+:root[data-theme=dark]{--stage:#121a22;--stage-ink:#EEF1F4;--stage-mute:#A9B8C4;--panel:rgba(255,255,255,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--stage:#121a22;--stage-ink:#EEF1F4;--stage-mute:#A9B8C4;--panel:rgba(255,255,255,.06)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--stage);color:var(--stage-ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px;border-radius:12px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.hd{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+
+/* ---------- Stage ---------- */
+.orbs{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:46vw;height:46vw;background:var(--lav);left:-10vw;top:-12vw}
+.orbs i:nth-child(2){width:40vw;height:40vw;background:var(--blush);right:-8vw;bottom:-14vw;animation-delay:-6s}
+.orbs i:nth-child(3){width:26vw;height:26vw;background:#d9e3ea;right:22vw;top:-6vw;animation-delay:-11s}
+:root[data-theme=dark] .orbs i{opacity:.16}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .orbs i{opacity:.16}}
+@keyframes drift{to{transform:translate(4vw,3vw) scale(1.08)}}
+.stage{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"left phone right";gap:clamp(24px,4vw,64px);align-items:center;padding:32px clamp(16px,3vw,48px);max-width:1480px;margin:0 auto}
+.panel{background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:26px}
+.left{grid-area:left;max-width:380px;justify-self:end;display:grid;gap:18px}
+.right{grid-area:right;max-width:360px;justify-self:start}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font:800 30px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+.tag{margin:14px 0 0;font-size:34px;line-height:1.05;text-wrap:balance}
+.lede{margin:10px 0 0;color:var(--stage-mute);font-size:15px}
+.path{display:grid;gap:4px;margin-top:4px}
+.path button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:14px;text-align:left;font-weight:600;font-size:14px;transition:background .2s}
+.path button:hover{background:rgba(255,255,255,.4)}
+.path button.on{background:var(--navy);color:#fff}
+.path .n{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;background:rgba(74,102,122,.14);flex:none}
+.path button.on .n{background:rgba(255,255,255,.16)}
+.path .ph{margin-left:auto;font-size:11px;font-weight:700;opacity:.65}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl{min-height:44px;padding:0 16px;border-radius:14px;background:var(--panel);border:1px solid rgba(127,140,150,.3);font-weight:600;font-size:13px}
+.notes h2{margin:6px 0 4px;font-size:30px;line-height:1.05}
+.notes .ph-badge{display:inline-flex;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--navy);color:#fff}
+.notes dl{margin:18px 0 0;display:grid;gap:14px}
+.notes dt{font-size:12px;font-weight:700;color:var(--stage-mute)}
+.notes dd{margin:3px 0 0;font-size:14.5px}
+.notes .foot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(127,140,150,.25);font-size:12.5px;color:var(--stage-mute)}
+
+/* ---------- Phone ---------- */
+.phone{grid-area:phone;position:relative;width:410px;height:860px;border-radius:58px;padding:11px;background:linear-gradient(145deg,#2a3c4c,#121c26);box-shadow:0 40px 80px rgba(27,43,58,.32),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.screen{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:var(--silk);color:var(--navy);isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(circle at 88% 6%,rgba(226,216,243,.95),transparent 44%),
+  radial-gradient(circle at 6% 92%,rgba(246,226,232,.95),transparent 50%),
+  radial-gradient(circle at 50% 50%,rgba(216,199,180,.22),transparent 55%),var(--silk)}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;background:rgba(249,247,244,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font:700 14px "Plus Jakarta Sans";z-index:30;pointer-events:none}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#0c1218}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.view{position:absolute;inset:0;overflow-y:auto;padding:56px 18px 120px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.phone.big .view{zoom:1.1}
+.pg{display:none}
+.pg.on{display:block;animation:pgIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}}
+.stack-y>*+*{margin-top:14px}
+
+/* ---------- App atoms ---------- */
+.glass{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{width:42px;height:42px;flex:none;border-radius:13px;background:#a9bccb url(showcase/img/logo-icon.jpg) center/cover;box-shadow:0 6px 16px rgba(74,102,122,.28),inset 0 0 0 1px rgba(255,255,255,.5)}
+.logo>div{display:none}
+.brand .logo{width:56px;height:56px;border-radius:17px}
+.wm{font:800 22px/1 "Plus Jakarta Sans";letter-spacing:-.04em}
+.ibtn{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;position:relative;transition:transform .15s}
+.ibtn:active,.btn:active,.chip:active{transform:scale(.95)}
+.dot-n{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--rose);border:2px solid #fff}
+.avatar{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--blush),var(--lav));display:grid;place-items:center;font:700 15px "Plus Jakarta Sans";color:var(--slate-d)}
+.eyebrow{font-size:12.5px;font-weight:600;color:var(--slate)}
+.h1{margin:2px 0 0;font:800 25px/1.12 "Plus Jakarta Sans";letter-spacing:-.03em;text-wrap:balance}
+.h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:0}
+.h2{margin:0;font:700 16.5px/1.2 "Plus Jakarta Sans";letter-spacing:-.01em}
+.mute{color:var(--slate);font-size:13px}
+.small{font-size:12px}
+.card{border-radius:26px;padding:16px}
+.btn{min-height:48px;border-radius:17px;padding:0 18px;font:700 14.5px "Plus Jakarta Sans";display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .2s,box-shadow .2s}
+.btn-p{background:linear-gradient(135deg,#4A667A,#384F60);color:#fff;box-shadow:0 10px 22px rgba(56,79,96,.32)}
+.btn-p:hover{box-shadow:0 12px 28px rgba(56,79,96,.42)}
+.btn-g{background:#fff;border:1px solid var(--line)}
+.btn-s{background:var(--sage);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 4px;margin:0 -18px;padding-inline:18px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 15px;border-radius:14px;font-weight:600;font-size:13px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);transition:all .2s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 14px rgba(27,43,58,.2)}
+.ptag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pt-mvp{background:rgba(110,143,122,.16);color:var(--sage-d)}
+.pt-2{background:rgba(74,102,122,.13);color:var(--slate-d)}
+.pt-3{background:rgba(216,199,180,.45);color:#6d5640}
+.pt-lab{background:var(--lav);color:#4b3f6b}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:17px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);position:relative}
+.seg button{position:relative;z-index:1;min-height:40px;border-radius:13px;font-weight:600;font-size:13px;transition:color .25s}
+.seg button.on{color:#fff}
+.seg .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:13px;background:var(--navy);box-shadow:0 6px 14px rgba(27,43,58,.22);transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .3s}
+
+/* weather */
+.wx{position:relative;overflow:hidden;border-radius:28px;padding:18px;color:#fff;background:linear-gradient(140deg,#405b6f 0%,#6a8396 52%,#b3a3cc 100%);box-shadow:0 16px 34px rgba(64,91,111,.3)}
+.wx::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+.wx .deg{font:300 58px/1 "Plus Jakarta Sans";letter-spacing:-.05em}
+.wx .hr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.wx .hr div{border-radius:14px;padding:7px 4px;text-align:center;background:rgba(255,255,255,.14);font-size:12px;font-weight:600}
+.wx .art{position:absolute;right:14px;top:12px;width:112px;height:90px}
+.cl1{animation:float 6s ease-in-out infinite}.cl2{animation:float 7s ease-in-out -2s infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.sunr{transform-origin:72px 34px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.alert{border-radius:22px;padding:13px 14px;background:linear-gradient(135deg,#fff6ee,#fdf0ea);border:1px solid rgba(184,93,36,.22);display:grid;grid-template-columns:auto 1fr;gap:11px}
+.alert .ai{width:38px;height:38px;border-radius:13px;background:rgba(184,93,36,.12);color:var(--amber);display:grid;place-items:center}
+
+/* outfit stack */
+.stack{position:relative;padding-bottom:16px}
+.ghost{position:absolute;left:16px;right:16px;bottom:0;height:60px;border-radius:28px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
+.ghost.g2{left:30px;right:30px;bottom:-8px;opacity:.6}
+.oc{position:relative;border-radius:30px;padding:16px;touch-action:pan-y;user-select:none;will-change:transform;background:rgba(255,255,255,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #fff;box-shadow:0 18px 40px rgba(27,43,58,.1)}
+.oc.enter{animation:ocIn .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes ocIn{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.kick{font-size:11.5px;font-weight:700;color:var(--slate)}
+.ring{--p:90;width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--sage) calc(var(--p)*1%),rgba(27,43,58,.08) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.ring b{position:relative;font:800 16px/1 "Plus Jakarta Sans"}
+.ring small{position:relative;display:block;font-size:9px;font-weight:700;color:var(--slate);margin-top:-8px}
+.fl{position:relative;height:238px;margin:12px 0 10px;border-radius:24px;overflow:hidden}
+.fl .pc{position:absolute;aspect-ratio:1;transition:transform .3s;animation:bob 6s ease-in-out infinite}
+.fl .pc:hover{transform:scale(1.05)}
+.fl .pc svg,.fl .pc img{width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(27,43,58,.16))}
+.fl .pc img{object-fit:contain;border-radius:18px}
+@keyframes bob{50%{translate:0 -4px}}
+.fl .lbl{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.ck{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(110,143,122,.13);color:var(--sage-d);font-size:12px;font-weight:600}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ex{border-radius:18px;padding:9px;background:var(--silk);text-align:left;display:grid;gap:4px;border:1px solid var(--line)}
+.ex .a{width:38px;height:38px}
+.ex b{font-size:11.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ex span{font-size:10.5px;color:var(--slate);font-weight:600}
+.why{margin-top:10px;padding:12px 13px;border-radius:20px;background:linear-gradient(135deg,rgba(216,199,180,.35),rgba(246,226,232,.55));border:1px solid rgba(216,199,180,.6)}
+.why p{margin:4px 0 0;font-size:13px;line-height:1.5}
+.stamp{position:absolute;top:26px;padding:6px 12px;border-radius:12px;font:800 14px "Plus Jakarta Sans";border:2.5px solid;opacity:0;pointer-events:none;background:rgba(255,255,255,.9)}
+.stamp.yes{left:22px;color:var(--sage-d);transform:rotate(-12deg)}
+.stamp.no{right:22px;color:var(--rose);transform:rotate(12deg)}
+.oact{display:grid;grid-template-columns:56px 1fr 56px;gap:12px;align-items:center;margin-top:6px}
+.round{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 10px 22px rgba(27,43,58,.1);border:1px solid var(--line);transition:transform .15s}
+.round:active{transform:scale(.9)}
+.round.no{color:var(--rose)}.round.yes{color:var(--sage-d)}
+.round.yes.on{background:var(--sage);color:#fff}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots button{width:8px;height:8px;border-radius:99px;background:rgba(27,43,58,.2);transition:all .3s}
+.dots button.on{width:24px;background:var(--navy)}
+.week{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:20px}
+.ev .d{text-align:center;font:700 12px/1.1 "Plus Jakarta Sans";color:var(--slate)}
+.ev .d b{display:block;font-size:20px;color:var(--navy)}
+.ev .m{display:flex}
+.ev .m>div{width:34px;height:34px;margin-left:-8px;border-radius:12px;background:var(--silk);border:2px solid #fff;padding:3px}
+
+/* 3D feature cards */
+.feat{display:grid;grid-template-columns:1fr 128px;align-items:center;gap:8px;border-radius:26px;padding:10px 10px 10px 16px;background:linear-gradient(135deg,#fffdfb,#f5efe7);border:1px solid #fff;box-shadow:var(--shadow);overflow:hidden}
+.feat b{display:block;margin-top:8px;font:800 17px/1.2 "Plus Jakarta Sans";letter-spacing:-.02em;text-wrap:balance}
+.feat span:not(.ptag){display:block;margin-top:4px;font-size:12.5px;color:var(--slate);line-height:1.4}
+.feat img{width:128px;height:128px;object-fit:cover;border-radius:20px;animation:float 6s ease-in-out infinite}
+/* dressing */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{border-radius:22px;padding:12px;text-align:left;display:grid;gap:2px}
+.stat b{font:800 21px/1.1 "Plus Jakarta Sans";letter-spacing:-.02em}
+.stat span{font-size:11.5px;color:var(--slate);font-weight:600;line-height:1.3}
+.stat.on{background:var(--navy);color:#fff}.stat.on span{color:#c9d5df}
+.mini-ring{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--sage) calc(var(--p)*1%),rgba(27,43,58,.1) 0);display:grid;place-items:center;margin-bottom:4px}
+.mini-ring::after{content:"";width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95)}
+.search{position:relative}
+.search input{width:100%;min-height:48px;border-radius:17px;padding:0 16px 0 44px;font-size:16px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.75);outline:none}
+.search input:focus{background:#fff;box-shadow:0 0 0 3px rgba(74,102,122,.2)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--slate)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:24px;padding:8px;text-align:left;background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;animation:pgIn .4s both}
+.tile:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(27,43,58,.12)}
+.tile .art{position:relative;aspect-ratio:1/1.02;border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--tint) 75%);display:grid;place-items:center;padding:16px}
+.tile .art svg,.tile .art img{width:100%;height:100%}
+.tile .art img{object-fit:contain}
+.tile .wc{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;background:rgba(255,255,255,.9);padding:2px 8px;border-radius:99px}
+.tile .meta{padding:9px 6px 4px}
+.tile .meta b{display:block;font:700 13px/1.25 "Plus Jakarta Sans";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;margin-top:3px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-ok{color:var(--sage-d)}.s-dirty{color:var(--rose)}.s-wash{color:var(--amber)}.s-off{color:#5b6b78}
+.empty{grid-column:1/-1;text-align:center;padding:30px 16px;border-radius:24px}
+
+/* nav */
+.nav{position:absolute;left:12px;right:12px;bottom:14px;height:76px;border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 6px;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid #fff;box-shadow:0 14px 34px rgba(27,43,58,.14)}
+.nav .t{display:grid;justify-items:center;gap:3px;min-height:56px;align-content:center;border-radius:20px;font-size:10.5px;font-weight:600;color:var(--slate);transition:color .2s}
+.nav .t.on{color:var(--navy)}
+.nav .t .pill{width:46px;height:30px;border-radius:12px;display:grid;place-items:center;transition:background .3s}
+.nav .t.on .pill{background:rgba(74,102,122,.15)}
+.fab{justify-self:center;width:60px;height:60px;border-radius:22px;margin-top:-30px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#4A667A,#2e4254);box-shadow:0 14px 28px rgba(46,66,84,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s}
+.fab:hover{transform:translateY(-2px) rotate(90deg)}
+
+/* sheets */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(27,43,58,.38);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;max-height:88%;overflow-y:auto;background:var(--silk);border-radius:32px 32px 0 0;padding:10px 20px 28px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1);box-shadow:0 -20px 50px rgba(27,43,58,.2);scrollbar-width:none}
+.sheet.on{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:rgba(27,43,58,.18);margin:2px auto 12px}
+.x{width:40px;height:40px;border-radius:13px;background:#fff;display:grid;place-items:center;border:1px solid var(--line);flex:none}
+.reason{width:100%;min-height:54px;border-radius:18px;padding:0 16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;text-align:left;transition:background .2s}
+.reason:hover{background:var(--blush)}
+.reason .ri{width:34px;height:34px;border-radius:11px;background:var(--silk);display:grid;place-items:center;color:var(--slate)}
+.dhero{position:relative;height:210px;border-radius:26px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#fff,var(--tint) 78%)}
+.dhero>svg,.dhero>img{height:170px;width:170px;object-fit:contain}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:#fff;border-radius:18px;padding:11px 13px;border:1px solid var(--line)}
+.kv span{display:block;font-size:11.5px;color:var(--slate);font-weight:600}
+.kv b{font:800 16px "Plus Jakarta Sans"}
+.st4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st4 button{min-height:48px;border-radius:16px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px;padding:0 12px;transition:all .2s}
+.st4 button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.field input,.field select{width:100%;min-height:48px;border-radius:15px;border:1px solid rgba(27,43,58,.14);background:#fff;padding:0 13px;font-size:16px}
+.opt{border-radius:22px;padding:14px;text-align:left;display:grid;gap:6px;background:#fff;border:1.5px solid var(--line);transition:all .2s}
+.opt:hover{border-color:var(--slate)}
+.opt .oi{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--lav);color:var(--slate-d)}
+.scanbox{position:relative;height:220px;border-radius:24px;overflow:hidden;display:grid;place-items:center;background-color:#fff;background-image:linear-gradient(45deg,#eef0f2 25%,transparent 25%,transparent 75%,#eef0f2 75%),linear-gradient(45deg,#eef0f2 25%,transparent 25%,transparent 75%,#eef0f2 75%);background-size:22px 22px;background-position:0 0,11px 11px;transition:background .6s}
+.scanbox.clean{background-image:none;background-color:var(--tint,#eef2f5)}
+.scanbox .g{width:160px;height:160px;transition:transform .6s}
+.scanbox .g img{width:100%;height:100%;object-fit:contain}
+.scanbox.clean .g{transform:scale(1.05)}
+.sline{position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(180deg,transparent,rgba(226,216,243,.85) 80%,#b9a7e0);border-bottom:2px solid #9f88d6;opacity:0}
+.scanning .sline{animation:scan 1.5s ease-in-out;opacity:1}
+@keyframes scan{to{top:100%}}
+.corner{position:absolute;width:26px;height:26px;border:3px solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.c1{left:14px;top:14px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.c2{right:14px;top:14px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.c3{left:14px;bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 10px}.c4{right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.aitags{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
+.aitags span{padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.batch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.batch>div{border-radius:18px;background:#fff;padding:8px;border:1px solid var(--line)}
+.batch .bar{height:5px;border-radius:9px;background:rgba(27,43,58,.08);overflow:hidden;margin-top:6px}
+.batch .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--slate),#9f88d6);transition:width 1.2s ease}
+
+/* assistant */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{border-radius:22px;padding:12px;text-align:left;display:grid;gap:8px;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:var(--shadow);transition:all .25s}
+.tool .ti{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--silk);color:var(--slate-d)}
+.tool b{font:700 13.5px "Plus Jakarta Sans"}
+.tool.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tool.on .ti{background:rgba(255,255,255,.14);color:#fff}
+.tool.on .ptag{background:rgba(255,255,255,.16);color:#fff}
+.vf{position:relative;height:200px;border-radius:24px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#566b5e,#2a3530)}
+.vf.alt{background:radial-gradient(circle at 50% 30%,#8a96a2,#3d4852)}
+.vf .g{width:150px;height:150px}
+.vf .sline{animation:scan 2.6s ease-in-out infinite;opacity:.8}
+.vf .lab{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.live{width:8px;height:8px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 0 0 rgba(127,224,168,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(127,224,168,0)}100%{box-shadow:none}}
+.gauge{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.gauge .ring{width:96px;height:96px}
+.gauge .ring::before{inset:8px}
+.gauge .ring b{font-size:26px}
+.gauge .ring small{font-size:10px;margin-top:-30px}
+.warn{border-radius:18px;padding:11px 13px;font-size:13px;line-height:1.45}
+.warn.a{background:rgba(184,93,36,.1);border:1px solid rgba(184,93,36,.25)}
+.warn.ok{background:rgba(110,143,122,.12);border:1px solid rgba(110,143,122,.3)}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.look{flex:0 0 150px;scroll-snap-align:start;border-radius:22px;padding:10px;background:#fff;border:1px solid var(--line)}
+.look .pair{position:relative;height:96px;border-radius:16px;background:var(--silk)}
+.look .pair div{position:absolute;width:74px;height:74px;top:11px}
+.look .pair div:first-child{left:6px}.look .pair div:last-child{right:6px}
+.look b{display:block;margin-top:8px;font:700 12.5px "Plus Jakarta Sans"}
+.look span{font-size:11.5px;color:var(--slate)}
+.dest{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dest button{border-radius:18px;padding:10px;text-align:left;background:#fff;border:1.5px solid var(--line);display:grid;gap:2px;transition:all .2s}
+.dest button b{font:700 13.5px "Plus Jakarta Sans"}
+.dest button span{font-size:11.5px;color:var(--slate)}
+.dest button.on{border-color:var(--navy);background:var(--navy);color:#fff}.dest button.on span{color:#cbd6df}
+input[type=range]{width:100%;accent-color:var(--slate);height:28px}
+.suit{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center}
+.suitc{position:relative;height:100px;border-radius:18px;border:3px solid var(--navy);overflow:hidden;background:#fff}
+.suitc::before{content:"";position:absolute;left:24px;right:24px;top:-12px;height:12px;border:3px solid var(--navy);border-bottom:0;border-radius:8px 8px 0 0}
+.suitc i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#8fb09b,var(--sage));transition:height .5s cubic-bezier(.3,1.2,.5,1),background .3s}
+.suitc.over i{background:linear-gradient(180deg,#d46a80,var(--rose))}
+.suitc em{position:absolute;inset:0;display:grid;place-items:center;font:800 15px "Plus Jakarta Sans";font-style:normal;z-index:1}
+.tl{position:relative;display:grid;gap:10px;padding-left:20px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--slate),var(--lav))}
+.tl div{position:relative;padding:10px 12px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:13px}
+.tl div::before{content:"";position:absolute;left:-19px;top:15px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--slate)}
+.ckl{display:grid;gap:8px}
+.ckl label{display:grid;grid-template-columns:24px 36px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;cursor:pointer}
+.ckl input[type=checkbox]{width:20px;height:20px;accent-color:var(--slate)}
+.ckl input[type=number]{width:62px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--silk);text-align:right;padding:0 6px;font-size:14px}
+.ckl .off{opacity:.5}
+.mood{position:relative;height:210px;border-radius:26px;overflow:hidden}
+.mood .g{position:absolute}
+.mood .pin{position:absolute;top:12px;right:12px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.9);font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center}
+.bar2{height:8px;border-radius:9px;background:rgba(27,43,58,.08);overflow:hidden}
+.bar2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--slate),#a996d8);transition:width .8s cubic-bezier(.3,1,.4,1)}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mlist>div{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;padding:8px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.mlist b{font-size:12px;line-height:1.25;display:block}
+.mirror{position:relative;height:330px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#fff,#efe9f6)}
+.mirror::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 48%,transparent 56%);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+.mirror .lay{position:absolute;transition:all .45s cubic-bezier(.3,1.2,.5,1)}
+.swapin{animation:pop .45s both}
+
+/* profile */
+.pro{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.pro .avatar{width:64px;height:64px;border-radius:22px;font-size:22px}
+.pal{display:flex;gap:8px}
+.pal i{width:34px;height:34px;border-radius:12px;border:2px solid #fff;box-shadow:0 4px 10px rgba(27,43,58,.12)}
+.trait{display:grid;gap:6px}
+.trait .row{justify-content:space-between;font-size:13px;font-weight:600}
+.hist{display:grid;gap:8px}
+.hist>div{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 12px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.hist b{font:700 13px "Plus Jakarta Sans"}
+.hist span{font-size:11.5px;color:var(--slate)}
+.tg{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border:0}
+.tg b{font-size:13.5px;display:block}
+.tg span{font-size:12px;color:var(--slate)}
+.sw{width:50px;height:30px;border-radius:99px;background:rgba(27,43,58,.18);position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true]{background:var(--sage)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+
+/* toast + splash + burst */
+.toast{position:absolute;left:14px;right:14px;top:54px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 15px;border-radius:20px;background:rgba(27,43,58,.94);color:#fff;font-size:13px;font-weight:500;box-shadow:0 16px 34px rgba(27,43,58,.35);transform:translateY(-20px);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.9,.3,1.2)}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast .tb{margin-left:auto;flex:none;min-height:36px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.16);font-weight:700;font-size:12.5px;color:#fff}
+.splash{position:absolute;inset:0;z-index:80;display:grid;place-items:center;align-content:center;gap:16px;background:linear-gradient(160deg,#f3eefa,#f9f7f4 45%,#f8e8ee);transition:opacity .6s,transform .6s}
+.splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.splash .big{width:180px;height:180px;border-radius:44px;background:#a9bccb url(showcase/img/logo-full.jpg) center/cover;box-shadow:0 26px 50px rgba(74,102,122,.32);animation:pop .8s both}
+.splash .big>div{display:none}
+.splash .hg{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.2s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.splash .w{font:800 40px/1 "Plus Jakarta Sans";letter-spacing:-.05em;animation:pgIn .6s .5s both}
+.splash p{margin:0;font-size:22px;color:var(--slate-d);animation:pgIn .6s .8s both}
+.burst{position:absolute;left:50%;top:50%;z-index:70;pointer-events:none}
+.burst i{position:absolute;width:10px;height:10px;margin:-5px;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(160deg) scale(.3);opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1240px){
+  .stage{grid-template-columns:minmax(0,380px) auto;grid-template-areas:"left phone" "right phone";justify-content:center;align-content:center}
+  .left,.right{justify-self:stretch;max-width:none}
+}
+@media (max-width:860px){
+  .left,.right,.orbs{display:none}
+  .stage{display:block;padding:0}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0}
+  .sbar,.island{display:none}
+  .view{padding-top:18px}
+  .toast{top:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="stage">
+  <aside class="left">
+    <div class="panel">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><div id="logoA"></div></div>
+        <h1>clozy</h1>
+      </div>
+      <p class="tag serif">Ton dressing. <em>Les bons choix.</em></p>
+      <p class="lede">Maquette visuelle UX (Phase Idéation T7 — sans code produit) : aperçu du parcours quotidien à partir de ce que tu possèdes déjà.<br><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#F9F7F4;font-weight:700;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.22)">← Retour à la vitrine Clozy</a></p>
+    </div>
+    <div class="panel">
+      <p class="hd" style="margin:0 0 8px;font-weight:700;font-size:14px">Parcours de démo</p>
+      <nav class="path" id="path" aria-label="Parcours de démonstration"></nav>
+    </div>
+    <div class="ctrls">
+      <button class="ctrl" id="bFont" aria-pressed="false">Texte : normal</button>
+      <button class="ctrl" id="bReset">Réinitialiser la démo</button>
+    </div>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="screen" id="screen">
+      <div class="sbar" aria-hidden="true"><span>9:41</span><div class="island"></div><span class="ic" id="sbIcons"></span></div>
+      <div class="sr" id="sr" aria-live="polite"></div>
+
+      <div class="view" id="view">
+        <!-- TODAY -->
+        <section class="pg on" id="pg-today" aria-label="Aujourd'hui">
+          <div class="stack-y">
+            <div class="top">
+              <div class="row"><div class="logo" aria-hidden="true"><div id="logoB"></div></div><span class="wm">clozy</span></div>
+              <div class="row" style="gap:6px"><button class="ibtn glass" aria-label="Notifications" id="bBell"><span id="iBell"></span><i class="dot-n"></i></button><button class="avatar" aria-label="Profil" data-tab="profile">C</button></div>
+            </div>
+            <div>
+              <p class="eyebrow" style="margin:6px 0 0">Samedi 5 décembre</p>
+              <h2 class="h1">Qu'est-ce qu'on <em>porte</em> aujourd'hui ?</h2>
+            </div>
+            <div class="wx" id="wx"></div>
+            <div id="alert"></div>
+            <div class="seg" id="occSeg" role="radiogroup" aria-label="Occasion"></div>
+            <div class="row between"><h3 class="h2">Tes tenues du jour</h3><span class="ptag pt-mvp">MVP</span></div>
+            <div class="stack" id="stack"></div>
+            <div class="oact">
+              <button class="round no" id="bNo" aria-label="Pas aujourd'hui"></button>
+              <button class="btn btn-p" id="bWear">Porter aujourd'hui</button>
+              <button class="round yes" id="bYes" aria-label="J'aime cette tenue"></button>
+            </div>
+            <div class="dots" id="dots"></div>
+            <div class="row between" style="margin-top:22px"><h3 class="h2">Cette semaine</h3><span class="ptag pt-3">Phase 3 · Agenda</span></div>
+            <div class="week" id="week"></div>
+          </div>
+        </section>
+
+        <!-- DRESSING -->
+        <section class="pg" id="pg-dressing" aria-label="Dressing">
+          <div class="stack-y">
+            <div class="top">
+              <div><p class="eyebrow" style="margin:0">Dressing numérique</p><h2 class="h1">Mon <em>dressing</em></h2></div>
+              <span class="ptag pt-mvp">MVP</span>
+            </div>
+            <div class="feat"><div><span class="ptag pt-mvp">Optionnel · 1 clic</span><b>Ton dressing, sans friction</b><span>Exclusion ponctuelle en 1 clic (« pas aujourd'hui ») ou statuts optionnels.</span></div><img src="showcase/img/wardrobe.jpg" alt=""></div>
+            <div class="stats" id="stats"></div>
+            <div class="search"><span id="iSearch"></span><input id="q" type="search" placeholder="Chercher : blazer, sauge, jean…" aria-label="Rechercher dans le dressing"></div>
+            <div class="chips" id="cats" aria-label="Catégories"></div>
+            <div class="chips" id="stFil" aria-label="Disponibilité"></div>
+            <div class="grid2" id="grid"></div>
+          </div>
+        </section>
+
+        <!-- ASSISTANT -->
+        <section class="pg" id="pg-assistant" aria-label="Assistant">
+          <div class="stack-y">
+            <div><p class="eyebrow" style="margin:0">Après validation du MVP</p><h2 class="h1">Ton <em>assistant</em> de style</h2></div>
+            <div class="tools" id="tools"></div>
+            <div id="tool"></div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="pg" id="pg-profile" aria-label="Profil">
+          <div class="stack-y" id="profile"></div>
+        </section>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale"></nav>
+
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sh-no" role="dialog" aria-modal="true" aria-labelledby="noT"></div>
+      <div class="sheet" id="sh-item" role="dialog" aria-modal="true" aria-label="Détail de la pièce"></div>
+      <div class="sheet" id="sh-add" role="dialog" aria-modal="true" aria-label="Ajouter une pièce"></div>
+
+      <div class="toast" id="toast" role="status"><span id="tIcon"></span><span id="tMsg"></span><button class="tb" id="tBtn" hidden></button></div>
+      <div class="splash" id="splash">
+        <div class="big"><div><svg width="58" height="58" viewBox="0 0 32 32" fill="none"><path class="hg" d="M16 8.5C16 6.8 17.3 5.5 19 5.5C20.7 5.5 22 6.8 22 8.5C22 10 20.9 11.1 19.3 11.4L16 12.2L6.5 19.2C5.4 20 6 21.8 7.4 21.8H24.6C26 21.8 26.6 20 25.5 19.2L19.5 14.8" stroke="#4A667A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.5 5L25.4 7.6L28 8.5L25.4 9.4L24.5 12L23.6 9.4L21 8.5L23.6 7.6Z" fill="#C7A987"/></svg></div></div>
+        <p class="serif"><em>Ton dressing. Les bons choix.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="right">
+    <div class="panel notes" id="notes" aria-live="polite"></div>
+  </aside>
+</div>
+
+<script>
+{
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hx = h => { h = h.replace('#',''); return [0,2,4].map(i => parseInt(h.substr(i,2),16)); };
+const mix = (a,b,t) => '#' + hx(a).map((v,i) => Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const P = 'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const IC = {
+  spark:'<path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/>',
+  hanger:'<path d="M12 7a2 2 0 1 0-2-2"/><path d="M12 7v.6L3.6 13.2c-.9.6-.5 2 .6 2h15.6c1.1 0 1.5-1.4.6-2L12 7.6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  suit:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 11v5M16 11v5"/>',
+  pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  body:'<circle cx="12" cy="5" r="2.5"/><path d="M8 22v-7l-2-1 1.5-5.5A2 2 0 0 1 9.4 7h5.2a2 2 0 0 1 1.9 1.5L18 14l-2 1v7"/>',
+  therm:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/>',
+  shirt:'<path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1.2 3.6a1 1 0 0 0 1.4.6L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.3.9a1 1 0 0 0 1.4-.6l1.2-3.6a1 1 0 0 0-.5-1.2z"/>',
+  camera:'<path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  drop:'<path d="M12 2.7s6 6.4 6 11.3a6 6 0 0 1-12 0c0-4.9 6-11.3 6-11.3z"/>',
+  pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  basket:'<path d="m5 11 4-7M19 11l-4-7M2 11h20l-1.5 8.5a2 2 0 0 1-2 1.5h-13a2 2 0 0 1-2-1.5z"/>',
+  wifi:'<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/>',
+  bat:'<rect x="2" y="7" width="18" height="10" rx="3"/><path d="M22 11v2"/><rect x="4" y="9" width="12" height="6" rx="1.5" fill="currentColor" stroke="none"/>',
+  arrow:'<path d="m9 18 6-6-6-6"/>'
+};
+const ic = (n, s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" ${P} aria-hidden="true">${IC[n]}</svg>`;
+
+/* ---- garment illustrations: soft gradient, tonal outline, ground shadow ---- */
+let gid = 0;
+function G(type, color='#4A667A'){
+  const id = 'g' + (++gid), lt = mix(color,'#ffffff',.38), dk = mix(color,'#000000',.2), st = mix(color,'#1B2B3A',.62);
+  const f = `fill="url(#${id})" stroke="${st}" stroke-width="1.7" stroke-linejoin="round"`;
+  const d = `stroke="${st}" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".6"`;
+  const S = {
+    trench:`<path d="M42 16 60 23 78 16 93 23 106 90 94 94 86 50 88 106H32L34 50 26 94 14 90 27 23Z" ${f}/><path d="M43 17 53 45 60 29 67 45 77 17" ${d}/><rect x="33" y="60" width="54" height="7" rx="2" fill="${dk}" stroke="${st}" stroke-width="1.3"/><rect x="55" y="58.5" width="10" height="10" rx="2" fill="none" stroke="#C7A987" stroke-width="2"/><g fill="${st}" opacity=".55"><circle cx="51" cy="74" r="2"/><circle cx="69" cy="74" r="2"/><circle cx="51" cy="86" r="2"/><circle cx="69" cy="86" r="2"/></g><path d="M15 86l11 4M105 86l-11 4" ${d}/>`,
+    blazer:`<path d="M42 18 60 24 78 18 93 25 105 86 93 90 86 52V98H34V52L27 90 15 86 27 25Z" ${f}/><path d="M46 19 60 52 74 19Z" fill="#F4F1EC" stroke="${st}" stroke-width="1.4"/><path d="M46 19 51 42 60 52M74 19 69 42 60 52" ${d}/><circle cx="60" cy="66" r="2.4" fill="#C7A987"/><circle cx="60" cy="78" r="2.4" fill="#C7A987"/><path d="M38 78h12M70 78h12M70 50h10M16 81l11 4M104 81l-11 4" ${d}/>`,
+    sweater:`<path d="M44 20c7 7 25 7 32 0L92 26 104 86 92 90 84 52V98H36V52L28 90 16 86 28 26Z" ${f}/><path d="M45 21c7 9 23 9 30 0" ${d}/><path d="M36 91h48M17 81l11 3M103 81l-11 3" ${d}/><path d="M50 40v46M60 40v46M70 40v46" stroke="${st}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".35"/>`,
+    cardigan:`<path d="M44 20c7 7 25 7 32 0L92 26 104 86 92 90 84 52V98H36V52L28 90 16 86 28 26Z" ${f}/><path d="M45 21 60 48 75 21M60 48v50M36 91h48M17 81l11 3M103 81l-11 3" ${d}/><g fill="#F4F1EC" stroke="${st}" stroke-width="1"><circle cx="60" cy="60" r="2.2"/><circle cx="60" cy="71" r="2.2"/><circle cx="60" cy="82" r="2.2"/></g>`,
+    shirt:`<path d="M45 19 60 25 75 19 91 26 102 86 91 89 82 50V98H38V50L29 89 18 86 29 26Z" ${f}/><path d="M19 80l10 3M101 80l-10 3" ${d}/><path d="M45 19 53 33 60 25 67 33 75 19" fill="#ffffff" stroke="${st}" stroke-width="1.4" stroke-linejoin="round"/><path d="M60 30v67" ${d}/><g fill="${st}" opacity=".5"><circle cx="63" cy="44" r="1.4"/><circle cx="63" cy="56" r="1.4"/><circle cx="63" cy="68" r="1.4"/><circle cx="63" cy="80" r="1.4"/></g><rect x="45" y="44" width="10" height="10" rx="2" ${d}/>`,
+    trousers:`<path d="M38 20h44l6 80H66L60 50l-6 50H32Z" ${f}/><path d="M38 28h44" ${d}/><path d="M47 34 44 97M73 34l3 63" stroke="${st}" stroke-width="1" opacity=".35"/><path d="M44 20v8M60 20v8M76 20v8" ${d}/>`,
+    jeans:`<path d="M38 20h44l6 80H66L60 50l-6 50H32Z" ${f}/><path d="M38 28h44M60 28v18" ${d}/><path d="M41 30q5 10 13 2M79 30q-5 10-13 2" stroke="#C7A987" stroke-width="1.4" stroke-dasharray="2.5 2" fill="none"/><path d="M34 92h18M68 92h18" stroke="#C7A987" stroke-width="1.3" stroke-dasharray="2.5 2"/>`,
+    jacket:`<path d="M42 18 60 24 78 18 93 25 105 84 93 88 86 52V94H34V52L27 88 15 84 27 25Z" ${f}/><path d="M16 79l11 4M104 79l-11 4M34 88h52" ${d}/><path d="M60 26v66" stroke="#C7A987" stroke-width="2"/><path d="M48 22 60 30 72 22" ${d}/><rect x="36" y="52" width="16" height="15" rx="2.5" ${d}/><rect x="68" y="52" width="16" height="15" rx="2.5" ${d}/><path d="M36 57h16M68 57h16" ${d}/>`,
+    shoes:`<path d="M16 76c0-11 12-18 26-18l15-8c7-3 13 1 17 7 15 4 30 8 30 19 0 6-6 9-14 9H24c-5 0-8-3-8-9Z" ${f}/><path d="M16 80h88" stroke="${dk}" stroke-width="5" stroke-linecap="round"/><path d="M49 60q9 7 18-1" ${d}/><path d="M54 63h8" stroke="#C7A987" stroke-width="2.4" stroke-linecap="round"/>`,
+    bag:`<path d="M45 44v-9c0-12 30-12 30 0v9" stroke="${st}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="44" width="64" height="52" rx="12" ${f}/><path d="M28 60h64" ${d}/><rect x="55" y="56" width="10" height="9" rx="2" fill="#C7A987"/>`,
+    watch:`<rect x="51" y="12" width="18" height="96" rx="7" ${f}/><circle cx="60" cy="60" r="21" fill="#F4F1EC" stroke="${st}" stroke-width="2"/><circle cx="60" cy="60" r="16" fill="#fff" stroke="#C7A987" stroke-width="1.5"/><path d="M60 50v10l7 4" stroke="${st}" stroke-width="2" stroke-linecap="round"/>`,
+    perfume:`<rect x="50" y="14" width="20" height="16" rx="4" fill="#2b3b4a"/><rect x="55" y="30" width="10" height="8" fill="#C7A987"/><rect x="33" y="38" width="54" height="62" rx="15" ${f} fill-opacity=".9"/><rect x="45" y="58" width="30" height="22" rx="4" fill="#fff" opacity=".85"/><path d="M41 48v40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`,
+    scarf:`<path d="M30 30q30-12 60 0l-6 30q-12-6-18 10l8 30H60l-6-30q-10-12-20-10Z" ${f}/><path d="M36 36q24-8 48 0M62 100v6M66 100v6M70 100v6" ${d}/>`
+  };
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${dk}"/></linearGradient></defs><ellipse cx="60" cy="110" rx="30" ry="4" fill="#1B2B3A" opacity=".09"/>${S[type] || S.sweater}</svg>`;
+}
+const art = it => it.photo ? `<img src="${it.photo}" alt="">` : G(it.svg, it.hex);
+const LOGO = s => `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 8.5C16 6.8 17.3 5.5 19 5.5C20.7 5.5 22 6.8 22 8.5C22 10 20.9 11.1 19.3 11.4L16 12.2L6.5 19.2C5.4 20 6 21.8 7.4 21.8H24.6C26 21.8 26.6 20 25.5 19.2L19.5 14.8" stroke="#4A667A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.5 5L25.4 7.6L28 8.5L25.4 9.4L24.5 12L23.6 9.4L21 8.5L23.6 7.6Z" fill="#C7A987"/></svg>`;
+
+/* ================= data (exemples de démonstration) ================= */
+const ITEMS = [
+  {id:'blazer',name:'Blazer structuré marine',cat:'Vestes',color:'Bleu nuit',hex:'#25384A',svg:'blazer',season:'Toutes saisons',status:'Au lavage',wear:16,last:'Hier',price:165,kg:.70},
+  {id:'trench',name:'Trench beige classique',cat:'Vestes',color:'Beige sable',hex:'#D3BFA6',svg:'trench',season:'Mi-saison',status:'Disponible',wear:9,last:'Il y a 12 jours',price:140,kg:.85},
+  {id:'pull',name:'Pull torsadé écru',cat:'Hauts',color:'Blanc soie',hex:'#EFE8DD',svg:'sweater',season:'Automne / hiver',status:'Disponible',wear:14,last:'Il y a 5 jours',price:75,kg:.45},
+  {id:'chino',name:'Pantalon chino marine',cat:'Bas',color:'Bleu nuit',hex:'#2F4558',svg:'trousers',season:'Toutes saisons',status:'Disponible',wear:22,last:'Il y a 4 jours',price:85,kg:.45},
+  {id:'mocs',name:'Mocassins cuir noir',cat:'Chaussures',color:'Noir mat',hex:'#34383D',svg:'shoes',season:'Toutes saisons',status:'Disponible',wear:18,last:'Il y a 3 jours',price:120,kg:.75},
+  {id:'cardi',name:'Cardigan maille sauge',cat:'Hauts',color:'Vert sauge',hex:'#7E9C88',svg:'cardigan',season:'Automne / hiver',status:'Disponible',wear:3,last:'Il y a 21 jours',price:68,kg:.40},
+  {id:'jean',name:'Jean droit brut',cat:'Bas',color:'Bleu ardoise',hex:'#4E6A80',svg:'jeans',season:'Toutes saisons',status:'Disponible',wear:27,last:'Il y a 2 jours',price:90,kg:.55},
+  {id:'chemise',name:'Chemise popeline blanche',cat:'Hauts',color:'Blanc pur',hex:'#F7F7F5',svg:'shirt',season:'Toutes saisons',status:'Sale',wear:19,last:'Il y a 2 jours',price:65,kg:.25},
+  {id:'sac',name:'Sac cabas cuir taupe',cat:'Accessoires',color:'Sable fumé',hex:'#B6A391',svg:'bag',season:'Toutes saisons',status:'Disponible',wear:31,last:'Il y a 2 jours',price:130,kg:.50},
+  {id:'montre',name:'Montre bracelet cuir',cat:'Accessoires',color:'Brun doux',hex:'#7A5C43',svg:'watch',season:'Toutes saisons',status:'Disponible',wear:42,last:'Hier',price:150,kg:.10},
+  {id:'parfum',name:'Cèdre & bergamote',cat:'Parfums',color:'Ambre clair',hex:'#E5CFA6',svg:'perfume',season:'Toutes saisons',status:'Disponible',wear:25,last:'Hier',price:95,kg:.20}
+];
+const OUTFITS = [
+  {id:'o1',occ:'Travail',title:'Structuré & doux',ids:['blazer','trench','pull','chino','mocs'],acc:['sac','montre'],score:96,
+   perf:'Boisé frais, discret au bureau',why:"14°C et une réunion à 10h : une base marine nette, adoucie par la maille écrue. Aucune pièce portée cette semaine.",checks:['Adapté à 14°C','Pièces propres','Pas porté depuis 5 j']},
+  {id:'o2',occ:'Cours',title:'Confort urbain sauge',ids:['cardi','jean','mocs'],acc:['sac','montre'],score:92,
+   perf:'Hespéridé léger pour la journée',why:"Le cardigan sauge régule la chaleur entre l'amphi et la rue. C'est aussi ta pièce la moins portée : on lui redonne une chance.",checks:['Adapté à 14°C','Pièce peu portée','Confortable']},
+  {id:'o3',occ:'Soirée',title:'Épure du soir',ids:['trench','chemise','chino','mocs'],acc:['montre','sac'],score:89,
+   perf:'Boisé ambré, plus affirmé le soir',why:"Contraste net blanc / marine, réchauffé par le trench. Composé uniquement de pièces disponibles.",checks:['Adapté à 11°C le soir','Contraste élégant']},
+  {id:'o4',occ:'Détente',title:'Week-end soigné',ids:['pull','jean','mocs'],acc:['sac'],score:90,
+   perf:'Frais et propre, très léger',why:"Polyvalent et chaud sans manteau lourd : idéal pour un café ou une balade de samedi.",checks:['Adapté à 14°C','Facile à porter']}
+];
+const OCC = ['Travail','Cours','Détente','Soirée'];
+const SCANS = [
+  {name:'Veste utilitaire kaki',brand:'Photo prise en magasin',hex:'#6E7A5E',svg:'jacket',score:78,match:8,looks:3,dup:'Tu possèdes déjà un trench beige mi-saison, porté 9 fois : même usage, même saison.',pairs:[['pull','chino'],['cardi','jean'],['pull','jean']],alt:false},
+  {name:'Pull mérinos gris perle',brand:'Lien boutique en ligne',hex:'#B8BEC4',svg:'sweater',score:96,match:10,looks:5,dup:null,pairs:[['trench','chino'],['blazer','jean'],['chino','mocs']],alt:true}
+];
+const PINS = [
+  {title:'Minimaliste parisien',tags:'Trench clair · maille neutre · pantalon droit',rate:94,bg:'linear-gradient(150deg,#efe5d8,#d9c8b3)',ids:['trench','pull','chino','sac'],miss:null,
+   lay:[['trench','#D3BFA6',8,14,128],['sweater','#EFE8DD',112,6,104],['trousers','#2F4558',196,56,100]]},
+  {title:'Smart casual automne',tags:'Cardigan vert doux · jean brut · mocassins',rate:90,bg:'linear-gradient(150deg,#dfe8e0,#b9cbbd)',ids:['cardi','jean','mocs','montre'],miss:'Une écharpe camel compléterait le look (facultatif).',
+   lay:[['cardigan','#7E9C88',14,10,124],['jeans','#4E6A80',122,20,112],['shoes','#34383D',196,120,96]]}
+];
+const DEST = [{c:'Strasbourg',t:12,w:'Nuageux'},{c:'Paris',t:9,w:'Pluie fine'},{c:'Nice',t:18,w:'Soleil'}];
+const NOTES = {
+  today:{ph:'MVP',t:'Styliste du jour',what:"2 à 3 tenues composées uniquement de pièces disponibles, selon la météo, l'occasion et l'agenda, avec une justification claire.",hyp:"Les propositions sont jugées portables et assez justes pour être suivies le matin.",kpi:"Part des looks jugés portables · note de satisfaction · motifs de refus.",try:"Glisse la carte à droite (j'aime) ou à gauche (pas aujourd'hui), change d'occasion, puis « Porter aujourd'hui »."},
+  dressing:{ph:'MVP',t:'Dressing & disponibilité',what:"Un dressing photographié et classé, avec quatre statuts : disponible, sale, au lavage, indisponible. Les tenues s'adaptent en direct.",hyp:"Un statut simple suffit pour éviter les suggestions impossibles.",kpi:"Suggestions contenant une pièce indisponible : 0.",try:"Ouvre une pièce et passe-la « Au lavage » : elle disparaît des tenues du jour."},
+  add:{ph:'MVP → Phase 2',t:'Ajout assisté par IA',what:"Photo unique au MVP ; détourage, reconnaissance du type et de la couleur et import en lot en phase 2.",hyp:"L'effort d'ajout reste acceptable pour un premier dressing.",kpi:"Temps pour enregistrer 10 vêtements · nombre d'étapes · abandons.",try:"Choisis « Photo unique » ou importe ta propre photo, puis enregistre."},
+  shopping:{ph:'Phase 2',t:'Achat intelligent',what:"Comparer un article repéré au dressing existant : compatibilité, doublons, nouvelles tenues possibles.",hyp:"Les utilisateurs veulent une aide à la décision, sans incitation à consommer.",kpi:"Achats évités ou confirmés · confiance dans le score.",try:"Passe d'un article à l'autre : le verdict change selon les doublons."},
+  travel:{ph:'Phase 3',t:'Valise optimisée',what:"Une capsule de voyage : moins de pièces, réutilisées dans plusieurs looks, avec poids estimé et modifiable.",hyp:"Le poids et la réutilisation sont des critères qui comptent vraiment en voyage.",kpi:"Pièces emportées vs portées · respect du poids max.",try:"Baisse le poids max sous le total : la valise passe au rouge."},
+  pinterest:{ph:'Phase 3',t:'Inspiration Pinterest',what:"Importer une image, retrouver les pièces proches dans son dressing et recréer le look.",hyp:"L'inspiration en ligne devient actionnable avec ce qu'on possède.",kpi:"Taux de looks recréés à partir d'une inspiration.",try:"Importe une autre idée pour voir un autre taux de recréation."},
+  tryon:{ph:'Lab · non MVP',t:'Essayage virtuel',what:"Aperçu approximatif des superpositions sur une silhouette. Recherche avancée, hors MVP.",hyp:"Visualiser aide à se décider, même sans rendu réaliste.",kpi:"Usage exploratoire uniquement.",try:"Change la veste, le haut ou le bas."},
+  profile:{ph:'MVP + idées',t:'Style DNA & vie privée',what:"Préférences apprises des retours, historique des tenues, et contrôle total des données (consentement, suppression).",hyp:"Les utilisateurs acceptent de partager photos et agenda s'ils gardent le contrôle.",kpi:"Taux de consentement agenda · demandes de suppression.",try:"Active ou coupe l'agenda : le bloc « Cette semaine » suit."}
+};
+const PATH = [['today','Styliste du jour','MVP'],['dressing','Dressing & statuts','MVP'],['add','Ajout par IA','MVP·P2'],['shopping','Achat intelligent','P2'],['travel','Valise optimisée','P3'],['pinterest','Pinterest','P3'],['tryon','Essayage virtuel','Lab'],['profile','Style DNA & données','MVP']];
+
+let S;
+function fresh(){
+  S = {items:JSON.parse(JSON.stringify(ITEMS)),tab:'today',occ:'Travail',idx:0,liked:{},cat:'Tout',st:'Tous',under:false,
+    tool:'shopping',scan:0,pin:0,dest:0,days:3,max:8,packed:{trench:true,pull:true,chino:true,cardi:true,jean:false},try:{o:0,t:0,b:0},
+    reasons:{},hist:[{t:'Confort urbain sauge',d:'Jeu. 3 déc.',o:'Cours'},{t:'Week-end soigné',d:'Dim. 29 nov.',o:'Détente'}],
+    priv:{agenda:true,loc:true,enc:true,off:true},note:'today'};
+}
+fresh();
+const byId = id => S.items.find(i => i.id === id);
+const avail = () => S.items.filter(i => i.status === 'Disponible');
+const ORDER = {Vestes:0,Hauts:1,Bas:2,Chaussures:3};
+
+/* ================= outfits ================= */
+function outfits(){
+  const ok = id => { const i = byId(id); return i && i.status === 'Disponible' ? i : null; };
+  return OUTFITS.map(o => {
+    let items = o.ids.map(ok).filter(Boolean).sort((a,b) => ORDER[a.cat]-ORDER[b.cat]);
+    const vest = items.filter(i => i.cat === 'Vestes'); if (vest.length > 1) items = items.filter(i => i !== vest[1]);
+    return {...o, items:items.slice(0,4), accs:o.acc.map(ok).filter(Boolean), perfI:ok('parfum')};
+  }).filter(o => o.items.some(i => i.cat === 'Hauts') && o.items.some(i => i.cat === 'Bas'))
+    .sort((a,b) => (b.occ === S.occ) - (a.occ === S.occ));
+}
+const SLOTS = {4:[[2,8,150,-5],[47,0,132,4],[50,92,124,-3],[6,146,92,6]],3:[[4,6,148,-4],[50,22,128,3],[20,142,90,5]],2:[[6,24,152,-4],[50,32,140,4]]};
+
+function renderToday(){
+  const b = byId('blazer'), al = $('#alert');
+  al.innerHTML = b && b.status !== 'Disponible' && S.priv.agenda ? `<div class="alert"><div class="ai">${ic('cal')}</div><div>
+    <p style="margin:0;font-size:13px;line-height:1.45"><b>Lundi, réunion client.</b> Le blazer marine prévu est marqué « ${esc(b.status)} ». Pense à le laver d'ici dimanche.</p>
+    <button class="btn btn-s" style="min-height:40px;margin-top:9px;font-size:13px;padding:0 14px" id="bClean">${ic('check',16)} Marquer comme propre</button></div></div>` : '';
+  const os = outfits(), st = $('#stack');
+  if (!os.length){
+    st.innerHTML = `<div class="oc" style="text-align:center;padding:34px 20px"><div style="color:var(--slate)">${ic('basket',34)}</div><h3 class="h2" style="margin-top:10px">Aucune tenue possible</h3><p class="mute">Tes hauts ou bas principaux sont sales ou indisponibles.</p><button class="btn btn-p" data-tab="dressing" style="margin-top:6px">Ouvrir mon dressing</button></div>`;
+    $('#dots').innerHTML = ''; return;
+  }
+  if (S.idx >= os.length) S.idx = 0;
+  const o = os[S.idx], tint = mix(o.items[0].hex,'#ffffff',.82), slots = SLOTS[o.items.length] || SLOTS[4];
+  st.innerHTML = `<div class="ghost g2"></div><div class="ghost"></div>
+  <article class="oc enter" id="oc" aria-roledescription="carte de tenue">
+    <span class="stamp yes">J'aime</span><span class="stamp no">Pas aujourd'hui</span>
+    <div class="row between"><div><span class="kick">${esc(o.occ)} · proposition ${S.idx+1} sur ${os.length}</span><h3 class="h2" style="font-size:19px;margin-top:2px">${esc(o.title)}</h3></div>
+      <div class="ring" style="--p:${o.score}" title="Pertinence estimée"><b>${o.score}</b><small>%</small></div></div>
+    <div class="fl" style="background:radial-gradient(circle at 30% 30%,#fff 0%,${tint} 70%,${mix(o.items[0].hex,'#F6E2E8',.75)} 100%)">
+      ${o.items.map((it,k) => { const [l,t,w,r] = slots[k]; return `<button class="pc" data-item="${it.id}" aria-label="${esc(it.name)}" style="left:${l}%;top:${t}px;width:${w}px;rotate:${r}deg;animation-delay:${-k*1.4}s">${art(it)}</button>`; }).join('')}
+    </div>
+    <div class="checks">${o.checks.map(c => `<span class="ck">${ic('check',13)}${esc(c)}</span>`).join('')}</div>
+    <div class="extras">
+      ${o.accs.slice(0,2).map(a => `<button class="ex" data-item="${a.id}"><div class="a">${art(a)}</div><b>${esc(a.name)}</b><span>Accessoire</span></button>`).join('')}
+      ${o.perfI ? `<button class="ex" data-item="parfum" style="background:linear-gradient(160deg,#fbf6ee,#f6e2e8)"><div class="a">${art(o.perfI)}</div><b>${esc(o.perf)}</b><span>Parfum</span></button>` : ''}
+    </div>
+    <div class="why"><div class="row hd" style="gap:6px;font-weight:700;font-size:13.5px"><span style="color:var(--sand-d)">${ic('spark',16)}</span>Pourquoi cette tenue ?</div><p>${esc(o.why)}</p></div>
+  </article>`;
+  $('#bYes').classList.toggle('on', !!S.liked[o.id]);
+  $('#dots').innerHTML = os.map((_,k) => `<button class="${k===S.idx?'on':''}" data-go="${k}" aria-label="Tenue ${k+1}"></button>`).join('');
+  swipe($('#oc'));
+  renderWeek();
+}
+function renderWeek(){
+  $('#week').innerHTML = S.priv.agenda ? [
+    ['Lun.',7,'Réunion client · 10:00',['blazer','chemise','chino']],
+    ['Mer.',9,'Partiel · amphi B',['cardi','jean']],
+    ['Ven.',11,'Dîner entre amis',['trench','pull','mocs']]
+  ].map(([d,n,e,ids]) => `<div class="ev glass"><div class="d">${d}<b>${n}</b></div><div><b style="font-size:13.5px">${e}</b><div class="small mute">${ids.some(i=>byId(i)&&byId(i).status!=='Disponible')?'⚠ Une pièce prévue est indisponible':'Tenue prévue, tout est prêt'}</div></div><div class="m">${ids.map(i=>byId(i)?`<div>${art(byId(i))}</div>`:'').join('')}</div></div>`).join('')
+  : `<div class="ev glass" style="grid-template-columns:1fr"><span class="mute">Agenda non connecté. Active-le dans ton profil pour préparer tes tenues à l'avance.</span></div>`;
+}
+function swipe(card){
+  let x0 = 0, dx = 0, on = false;
+  const yes = card.querySelector('.stamp.yes'), no = card.querySelector('.stamp.no');
+  card.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.button) return; on = true; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; card.classList.remove('enter'); });
+  card.addEventListener('pointermove', e => { if (!on) return; dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx/16}deg)`; yes.style.opacity = Math.max(0,dx/90); no.style.opacity = Math.max(0,-dx/90); });
+  const end = () => { if (!on) return; on = false; if (dx > 90) fling('r'); else if (dx < -90) fling('l'); else { card.style.transition = 'transform .4s cubic-bezier(.3,1.4,.5,1)'; card.style.transform = ''; yes.style.opacity = no.style.opacity = 0; } };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+}
+function fling(dir){
+  const c = $('#oc'); if (!c) return;
+  const os = outfits(), o = os[S.idx];
+  c.style.transition = 'transform .4s ease-in, opacity .4s'; c.style.transform = `translateX(${dir==='r'?460:-460}px) rotate(${dir==='r'?22:-22}deg)`; c.style.opacity = 0;
+  c.querySelector(dir==='r'?'.stamp.yes':'.stamp.no').style.opacity = 1;
+  setTimeout(() => {
+    if (dir === 'r'){ S.liked[o.id] = true; toast('Ajouté à ton Style DNA : on te proposera plus de looks comme celui-ci.','heart'); }
+    S.idx = (S.idx + 1) % os.length; renderToday();
+    if (dir === 'l') openSheet('no');
+  }, 330);
+}
+function wear(){
+  const o = outfits()[S.idx]; if (!o) return;
+  o.items.forEach(i => { i.wear++; i.last = "Aujourd'hui"; });
+  S.hist.unshift({t:o.title,d:"Aujourd'hui",o:o.occ});
+  burst(); renderDressing(); renderProfile();
+  toast('Tenue enregistrée dans ton historique.','check','Hauts au lavage', () => { o.items.forEach(i => { if (i.cat === 'Hauts') i.status = 'Au lavage'; }); renderAll(); toast('Hauts passés « Au lavage » et retirés des suggestions.','drop'); });
+}
+function burst(){
+  const b = document.createElement('div'); b.className = 'burst';
+  const cols = ['#4A667A','#D8C7B4','#E2D8F3','#F6E2E8','#6E8F7A','#C7A987'];
+  b.innerHTML = Array.from({length:22}, (_,k) => { const a = k/22*6.283, r = 90+Math.random()*80; return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;background:${cols[k%6]};border-radius:${k%3?'50%':'3px'};animation-delay:${Math.random()*.1}s"></i>`; }).join('');
+  $('#screen').appendChild(b); setTimeout(() => b.remove(), 1100);
+}
+
+/* ================= dressing ================= */
+const SK = {'Disponible':'s-ok','Sale':'s-dirty','Au lavage':'s-wash','Temporairement indisponible':'s-off'};
+const SL = {'Temporairement indisponible':'Indisponible'};
+function renderDressing(){
+  const it = S.items, av = avail().length, under = it.filter(i => i.wear <= 5).length;
+  const worn = it.filter(i => i.wear > 0), cpw = worn.reduce((s,i) => s + i.price/i.wear, 0) / (worn.length || 1);
+  $('#stats').innerHTML = `
+    <div class="stat glass"><div class="mini-ring" style="--p:${Math.round(av/it.length*100)}"></div><b>${av}<small style="font-size:13px;color:var(--slate)">/${it.length}</small></b><span>pièces prêtes</span></div>
+    <button class="stat glass ${S.under?'on':''}" id="bUnder" aria-pressed="${S.under}"><span style="font-size:18px;line-height:34px">${ic('pause',20)}</span><b>${under}</b><span>peu portée${under>1?'s':''} · filtrer</span></button>
+    <div class="stat glass"><span style="line-height:34px">${ic('palette',20)}</span><b>${cpw.toFixed(2).replace('.',',')} €</b><span>coût moyen par port</span></div>`;
+  $('#cats').innerHTML = ['Tout','Vestes','Hauts','Bas','Chaussures','Accessoires','Parfums'].map(c => `<button class="chip ${S.cat===c?'on':''}" data-cat="${c}">${c}</button>`).join('');
+  $('#stFil').innerHTML = [['Tous','Tous les statuts'],['Disponible','Disponible'],['Lavage','Sale / au lavage'],['Indisponible','Indisponible']].map(([k,l]) => `<button class="chip ${S.st===k?'on':''}" data-st="${k}">${k!=='Tous'?`<span class="st ${({Disponible:'s-ok',Lavage:'s-wash',Indisponible:'s-off'})[k]}" style="margin:0"></span>`:''}${l}</button>`).join('');
+  const q = $('#q').value.trim().toLowerCase();
+  const list = it.filter(i => (S.cat==='Tout'||i.cat===S.cat) && (!S.under||i.wear<=5)
+    && (S.st==='Tous' || (S.st==='Disponible'&&i.status==='Disponible') || (S.st==='Lavage'&&(i.status==='Sale'||i.status==='Au lavage')) || (S.st==='Indisponible'&&i.status==='Temporairement indisponible'))
+    && (!q || (i.name+' '+i.color+' '+i.cat).toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map((i,k) => `<button class="tile" data-item="${i.id}" style="--tint:${mix(i.hex,'#ffffff',.78)};animation-delay:${k*35}ms" aria-label="${esc(i.name)}, ${esc(i.status)}, porté ${i.wear} fois">
+      <div class="art">${art(i)}<span class="wc">${i.wear}×</span></div>
+      <div class="meta"><b>${esc(i.name)}</b><span class="st ${SK[i.status]}">${esc(SL[i.status]||i.status)}</span></div></button>`).join('')
+    : `<div class="empty glass"><b class="hd">Aucune pièce trouvée</b><p class="mute" style="margin:4px 0 0">Change les filtres ou ajoute une pièce avec le bouton +.</p></div>`;
+}
+
+/* ================= sheets ================= */
+function openSheet(n){ $('#scrim').classList.add('on'); const s = $('#sh-'+n); s.classList.add('on'); s.scrollTop = 0; setTimeout(() => s.querySelector('button')?.focus(), 350); }
+function closeSheets(){ $('#scrim').classList.remove('on'); document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); if (S.note === 'add') note(S.tab === 'assistant' ? S.tool : S.tab); }
+function renderNo(){
+  $('#sh-no').innerHTML = `<div class="grab"></div><div class="row between" style="align-items:flex-start"><div><h3 class="h2" id="noT" style="font-size:19px">Pourquoi pas celle-ci ?</h3><p class="mute" style="margin:3px 0 0">Ton retour affine les prochaines propositions.</p></div><button class="x" data-close aria-label="Fermer">${ic('x',18)}</button></div>
+  <div style="display:grid;gap:8px;margin-top:16px">${[['therm','Trop chaud ou trop froid pour la météo'],['user','Pas mon style aujourd\'hui'],['palette','Association de couleurs'],['shirt','Je l\'ai porté récemment']].map(([i,l]) => `<button class="reason" data-reason="${esc(l)}"><span class="ri">${ic(i,18)}</span>${esc(l)}</button>`).join('')}</div>`;
+}
+function openItem(id){
+  const i = byId(id); if (!i) return;
+  const cpw = (i.price / Math.max(1,i.wear)).toFixed(2).replace('.',',');
+  $('#sh-item').innerHTML = `<div class="grab"></div>
+   <div class="dhero" style="--tint:${mix(i.hex,'#ffffff',.72)}">${art(i)}<button class="x" data-close aria-label="Fermer" style="position:absolute;top:12px;right:12px">${ic('x',18)}</button></div>
+   <p class="eyebrow" style="margin:14px 0 0">${esc(i.cat)} · ${esc(i.season)} · ${esc(i.color)}</p>
+   <h3 class="h1" style="font-size:23px">${esc(i.name)}</h3>
+   <div class="kv" style="margin-top:12px"><div><span>Porté</span><b>${i.wear} fois</b></div><div><span>Coût par port</span><b>${cpw} €</b></div><div><span>Dernier port</span><b style="font-size:14px">${esc(i.last)}</b></div><div><span>Poids (bagage)</span><b>${i.kg.toFixed(2).replace('.',',')} kg</b></div></div>
+   <p class="hd" style="font-weight:700;font-size:14px;margin:16px 0 8px">Disponibilité <span class="mute" style="font-weight:500">· synchronisée avec le styliste</span></p>
+   <div class="st4" role="radiogroup">${[['Disponible','check'],['Sale','basket'],['Au lavage','drop'],['Temporairement indisponible','pause']].map(([v,ico]) => `<button role="radio" aria-checked="${i.status===v}" class="${i.status===v?'on':''}" data-status="${v}" data-id="${i.id}">${ic(ico,17)}${SL[v]||v}</button>`).join('')}</div>
+   <div class="field" style="margin-top:14px"><label for="eCat">Catégorie <span class="mute" style="font-weight:500">· corrige l'IA si besoin</span></label><select id="eCat" data-id="${i.id}">${['Hauts','Bas','Vestes','Chaussures','Accessoires','Parfums'].map(c => `<option ${c===i.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+   <button class="btn btn-g" style="width:100%;margin-top:12px;color:var(--rose)" data-del="${i.id}">${ic('trash',17)} Supprimer la pièce et sa photo</button>`;
+  openSheet('item');
+}
+let addTimer = [];
+function renderAdd(mode){
+  addTimer.forEach(clearTimeout); addTimer = [];
+  const sh = $('#sh-add');
+  sh.innerHTML = `<div class="grab"></div><div class="row between" style="align-items:flex-start"><div><h3 class="h2" style="font-size:19px">Ajouter au dressing</h3><p class="mute" style="margin:3px 0 0">Photo + catégorie au MVP · détourage et reconnaissance en phase 2</p></div><button class="x" data-close aria-label="Fermer">${ic('x',18)}</button></div>
+  <div class="grid2" style="margin-top:14px">
+    <button class="opt" data-add="single"><span class="oi">${ic('camera')}</span><b class="hd" style="font-size:14px">Photo unique</b><span class="small mute">Détourage instantané</span></button>
+    <button class="opt" data-add="batch" style="background:linear-gradient(160deg,#fff,#efe9f8)"><span class="oi">${ic('layers')}</span><b class="hd" style="font-size:14px">Import en lot</b><span class="small mute">3 photos de la galerie</span></button>
+  </div>
+  <label class="btn btn-g" style="width:100%;margin-top:10px;cursor:pointer">${ic('plus',17)} Utiliser ma propre photo<input type="file" accept="image/*" id="file" hidden></label>
+  <div id="addBody" style="margin-top:14px"></div>`;
+  if (mode) runAdd(mode);
+}
+function runAdd(mode, photo){
+  addTimer.forEach(clearTimeout); addTimer = [];
+  const body = $('#addBody');
+  if (mode === 'batch'){
+    const nb = [{id:'n1',name:'Chemise lin blanc cassé',cat:'Hauts',color:'Blanc soie',hex:'#F2EEE6',svg:'shirt',kg:.25,price:65},{id:'n2',name:'Veste légère ardoise',cat:'Vestes',color:'Bleu ardoise',hex:'#4E6A80',svg:'jacket',kg:.65,price:115},{id:'n3',name:'Foulard soie lavande',cat:'Accessoires',color:'Lavande doux',hex:'#CFC2EA',svg:'scarf',kg:.1,price:45}];
+    body.innerHTML = `<div class="batch">${nb.map(n => `<div><div style="height:74px">${G(n.svg,n.hex)}</div><b style="font-size:11px;display:block;line-height:1.2">${n.name}</b><div class="bar"><i></i></div></div>`).join('')}</div><p class="small mute" id="bst" style="text-align:center;margin:10px 0 0">Détourage et reconnaissance en cours…</p>`;
+    addTimer.push(setTimeout(() => body.querySelectorAll('.bar i').forEach((b,k) => setTimeout(() => b.style.width = '100%', k*250)), 60));
+    addTimer.push(setTimeout(() => {
+      const t = Date.now();
+      nb.forEach((n,k) => S.items.unshift({...n,id:n.id+t+k,season:'Toutes saisons',status:'Disponible',wear:0,last:'Nouveau'}));
+      closeSheets(); go('dressing'); toast('3 pièces détourées, classées et ajoutées.','spark');
+    }, 2100));
+    return;
+  }
+  const g = {name:'Pull col roulé ardoise',cat:'Hauts',color:'Bleu ardoise',hex:'#58728A',svg:'sweater',kg:.45};
+  body.innerHTML = `<div class="scanbox" id="sb" style="--tint:${photo?'#eef1f5':mix(g.hex,'#ffffff',.8)}"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="g">${photo?`<img src="${photo}" alt="Photo importée">`:G(g.svg,g.hex)}</div><div class="sline"></div></div>
+   <div class="row between" style="margin:12px 0 8px"><span class="hd" style="font-weight:700;font-size:13.5px;display:flex;gap:6px;align-items:center"><span style="color:var(--sand-d)">${ic('spark',16)}</span><span id="aiSt">Analyse en cours…</span></span><span class="ptag pt-2">Phase 2</span></div>
+   <div class="aitags" id="aiTags"></div>
+   <form id="fAdd" style="display:grid;gap:10px;margin-top:12px">
+    <div class="field"><label for="nName">Nom</label><input id="nName" required value="${photo?'':esc(g.name)}" placeholder="Ex. chemise en lin"></div>
+    <div class="grid2"><div class="field"><label for="nCat">Catégorie</label><select id="nCat">${['Hauts','Bas','Vestes','Chaussures','Accessoires','Parfums'].map(c => `<option ${c===g.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div class="field"><label for="nKg">Poids estimé (kg)</label><input id="nKg" type="number" step="0.05" min="0.05" max="3" value="${g.kg}"></div></div>
+    <button class="btn btn-p" type="submit">Enregistrer dans mon dressing</button></form>`;
+  $('#fAdd').dataset.photo = photo || '';
+  const sb = $('#sb');
+  addTimer.push(setTimeout(() => sb.classList.add('scanning'), 50));
+  addTimer.push(setTimeout(() => { sb.classList.add('clean'); $('#aiSt').textContent = 'Fond supprimé · pièce reconnue'; }, 1500));
+  (photo ? ['Fond supprimé','Catégorie à vérifier'] : ['Type : pull','Couleur : ardoise','Saison : hiver','Poids ≈ 0,45 kg']).forEach((t,k) => addTimer.push(setTimeout(() => $('#aiTags').insertAdjacentHTML('beforeend', `<span>${t}</span>`), 1600+k*180)));
+}
+
+/* ================= assistant ================= */
+const TOOLS = [['shopping','bag','Achat intelligent','pt-2','Phase 2'],['travel','suit','Valise optimisée','pt-3','Phase 3'],['pinterest','pin','Pinterest','pt-3','Phase 3'],['tryon','body','Essayage virtuel','pt-lab','Lab']];
+function renderAssistant(){
+  $('#tools').innerHTML = TOOLS.map(([k,i,l,c,p]) => `<button class="tool ${S.tool===k?'on':''}" data-tool="${k}" aria-pressed="${S.tool===k}"><div class="row between"><span class="ti">${ic(i)}</span><span class="ptag ${c}">${p}</span></div><b>${l}</b></button>`).join('');
+  ({shopping:shop,travel:travel,pinterest:pin,tryon:tryon})[S.tool]();
+}
+function shop(){
+  const s = SCANS[S.scan], ok = !s.dup && s.score >= 90;
+  $('#tool').innerHTML = `<div class="stack-y">
+   <div class="feat"><div><span class="ptag pt-2">Phase 2</span><b>Acheter moins, acheter mieux</b><span>Un score de compatibilité avant de passer en caisse.</span></div><img src="showcase/img/shopping.jpg" alt=""></div>
+   <div class="vf ${s.alt?'alt':''}"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="g swapin">${G(s.svg,s.hex)}</div><div class="sline"></div><span class="lab"><i class="live"></i>${esc(s.brand)}</span></div>
+   <div class="card glass"><div class="row between"><div><span class="kick">Article repéré</span><h3 class="h2" style="font-size:18px">${esc(s.name)}</h3></div><button class="btn btn-g" id="bScan" style="min-height:42px;font-size:13px">Autre article</button></div>
+    <div class="gauge" style="margin-top:14px"><div class="ring" id="gRing" style="--p:0;background:conic-gradient(${ok?'var(--sage)':'var(--amber)'} calc(var(--p)*1%),rgba(27,43,58,.08) 0)"><b id="gNum">0</b><small>compatibilité</small></div>
+     <div><b class="hd" style="font-size:17px;color:${ok?'var(--sage-d)':'var(--amber)'}">${ok?'Achat pertinent':'À réfléchir'}</b><p class="mute" style="margin:4px 0 0">Compatible avec <b style="color:var(--navy)">${s.match} pièces</b> · <b style="color:var(--navy)">+${s.looks} tenues</b> nouvelles possibles.</p></div></div>
+    <div class="warn ${s.dup?'a':'ok'}" style="margin-top:12px">${s.dup?`<b style="color:var(--amber)">Doublon probable.</b> ${esc(s.dup)}`:`<b style="color:var(--sage-d)">Aucun doublon.</b> Cette pièce complète vraiment ton dressing.`}</div></div>
+   <div class="row between"><h3 class="h2">Looks réalisables tout de suite</h3><span class="small mute">${s.pairs.length} looks</span></div>
+   <div class="hs">${s.pairs.map((p,k) => { const a = byId(p[0]), b = byId(p[1]); return `<div class="look"><div class="pair"><div>${G(s.svg,s.hex)}</div><div>${a?art(a):''}</div></div><b>Look ${k+1}</b><span>+ ${esc(a?a.name:'')}${b?' · '+esc(b.name):''}</span></div>`; }).join('')}</div>
+   <p class="small mute" style="text-align:center;margin:4px 0 0">Clozy mesure l'utilité réelle d'un achat. Il ne pousse jamais à consommer.</p></div>`;
+  let v = 0; const tgt = s.score, r = $('#gRing'), n = $('#gNum');
+  const tick = () => { v = Math.min(tgt, v + 3); r.style.setProperty('--p', v); n.textContent = v; if (v < tgt) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function travel(){
+  const caps = ['trench','pull','chino','cardi','jean'];
+  let tot = .65, n = 0; caps.forEach(id => { const i = byId(id); if (i && S.packed[id]){ tot += i.kg; n++; } });
+  const pct = Math.min(100, tot / S.max * 100), over = tot > S.max, d = DEST[S.dest];
+  const plan = S.days === 3
+    ? [['Jour 1','Trench beige + pull écru + chino marine'],['Jour 2','Trench beige + cardigan sauge + jean brut'],['Jour 3','Cardigan sauge + chino marine (réutilisés)']]
+    : [['Jours 1–2','Trench + pull écru · chino / jean en alternance'],['Jour 3','Lavage rapide prévu sur place'],['Jours 4–5','Cardigan sauge + pull écru en rotation']];
+  $('#tool').innerHTML = `<div class="stack-y">
+   <div class="feat"><div><span class="ptag pt-3">Phase 3</span><b>La valise qui se prépare seule</b><span>Moins de pièces, plus de looks, poids sous contrôle.</span></div><img src="showcase/img/suitcase.jpg" alt=""></div>
+   <div class="card glass"><p class="hd" style="font-weight:700;font-size:14px;margin:0 0 8px">Destination</p>
+    <div class="dest">${DEST.map((x,k) => `<button class="${k===S.dest?'on':''}" data-dest="${k}"><b>${x.c}</b><span>${x.t}°C · ${x.w}</span></button>`).join('')}</div>
+    <div class="seg" id="daySeg" style="margin-top:10px"><span class="knob" style="width:calc(50% - 4px);transform:translateX(${S.days===3?0:'100%'})"></span><button class="${S.days===3?'on':''}" data-days="3">3 jours · pro & ville</button><button class="${S.days===5?'on':''}" data-days="5">5 jours · mixte</button></div>
+    <div class="suit" style="margin-top:14px"><div class="suitc ${over?'over':''}"><i style="height:${pct}%"></i><em>${tot.toFixed(1).replace('.',',')} kg</em></div>
+     <div><label for="mx" class="hd" style="font-weight:700;font-size:13.5px">Poids max autorisé : ${S.max.toFixed(1).replace('.',',')} kg</label><input type="range" id="mx" min="3" max="15" step="0.5" value="${S.max}">
+     <p class="small" style="margin:0;color:${over?'var(--rose)':'var(--sage-d)'};font-weight:600">${over?`Dépassement de ${(tot-S.max).toFixed(1).replace('.',',')} kg : retire une pièce.`:`Marge restante : ${(S.max-tot).toFixed(1).replace('.',',')} kg`}</p></div></div></div>
+   <div class="card glass"><div class="row between" style="margin-bottom:10px"><h3 class="h2">Tenues par jour · ${d.c}</h3><span class="small mute">${n} pièces → ${S.days} jours</span></div>
+    <div class="tl">${plan.map(([a,b]) => `<div><b>${a}</b> · ${b}</div>`).join('')}</div></div>
+   <div class="card glass"><div class="row between" style="margin-bottom:10px"><h3 class="h2">Liste de bagage</h3><span class="small mute">${n}/${caps.length} cochées</span></div>
+    <div class="ckl">${caps.map(id => { const i = byId(id); if (!i) return ''; const on = !!S.packed[id]; return `<label><input type="checkbox" data-pack="${id}" ${on?'checked':''}><div style="height:36px">${art(i)}</div><span class="${on?'':'off'}">${esc(i.name)}</span><span class="row" style="gap:4px"><input type="number" step="0.05" min="0.05" max="5" value="${i.kg.toFixed(2)}" data-kg="${id}" aria-label="Poids de ${esc(i.name)} en kg"><small class="mute">kg</small></span></label>`; }).join('')}</div>
+    <p class="small mute" style="margin:10px 0 0">Poids indicatifs, modifiables. Sous-vêtements et trousse comptés (0,65 kg).</p></div></div>`;
+}
+function pin(){
+  const p = PINS[S.pin], m = p.ids.map(byId).filter(Boolean);
+  $('#tool').innerHTML = `<div class="stack-y">
+   <div class="mood swapin" style="background:${p.bg}">${p.lay.map(([t,c,x,y,w]) => `<div class="g" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px">${G(t,c)}</div>`).join('')}<span class="pin">${ic('pin',14)} Pinterest</span></div>
+   <div class="card glass"><div class="row between"><div><span class="kick">${esc(p.tags)}</span><h3 class="h2" style="font-size:18px">${esc(p.title)}</h3></div><b class="hd" style="font-size:22px">${p.rate}%</b></div>
+    <div class="bar2" style="margin-top:10px"><i id="pBar" style="width:0"></i></div><p class="small mute" style="margin:6px 0 0">du look recréable avec ton dressing</p></div>
+   <h3 class="h2">Pièces proches dans ton dressing</h3>
+   <div class="mlist">${m.map(i => `<div><div style="height:40px">${art(i)}</div><div><b>${esc(i.name)}</b><span class="st ${SK[i.status]}" style="margin:0">${esc(SL[i.status]||i.status)}</span></div></div>`).join('')}</div>
+   ${p.miss?`<div class="warn ok">${esc(p.miss)}</div>`:''}
+   <div class="grid2"><button class="btn btn-g" id="bPin">Autre inspiration</button><button class="btn btn-p" id="bRecreate">Recréer ce look</button></div></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const b = $('#pBar'); if (b) b.style.width = p.rate + '%'; }));
+}
+function tryon(){
+  const f = c => S.items.filter(i => i.cat === c);
+  const O = f('Vestes'), T = f('Hauts'), B = f('Bas');
+  const o = O[S.try.o % O.length], t = T[S.try.t % T.length], b = B[S.try.b % B.length];
+  $('#tool').innerHTML = `<div class="stack-y"><div class="card glass">
+   <div class="row between"><div><h3 class="h2">Silhouette & superposition</h3><p class="small mute" style="margin:2px 0 0">Aperçu approximatif, sans rendu réaliste</p></div><span class="ptag pt-lab">Lab · non MVP</span></div>
+   <div class="mirror" style="margin-top:12px">
+    <svg viewBox="0 0 300 330" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#e9dccd"/><stop offset="1" stop-color="#d6c3ad"/></linearGradient></defs>
+     <ellipse cx="150" cy="318" rx="70" ry="7" fill="#1B2B3A" opacity=".08"/><circle cx="150" cy="44" r="24" fill="url(#sk)"/><rect x="141" y="64" width="18" height="16" rx="6" fill="url(#sk)"/>
+     <path d="M104 92q46-20 92 0l8 96-14 4-6-70-4 92h-60l-4-92-6 70-14-4z" fill="url(#sk)" opacity=".7"/><path d="M122 200h56l4 112h-22l-10-90-10 90h-22z" fill="url(#sk)" opacity=".7"/></svg>
+    ${b?`<div class="lay swapin" style="left:78px;top:150px;width:144px;height:170px" data-k="b">${art(b)}</div>`:''}
+    ${t?`<div class="lay swapin" style="left:84px;top:62px;width:132px;height:132px">${art(t)}</div>`:''}
+    ${o?`<div class="lay swapin" style="left:70px;top:58px;width:160px;height:160px;opacity:.93">${art(o)}</div>`:''}
+   </div>
+   <p class="small" style="text-align:center;margin:10px 0;font-weight:600">${[o,t,b].filter(Boolean).map(x => esc(x.name)).join(' + ')}</p>
+   <div class="grid2" style="grid-template-columns:repeat(3,1fr)"><button class="btn btn-g" data-try="o" style="padding:0 8px;font-size:13px">Veste</button><button class="btn btn-g" data-try="t" style="padding:0 8px;font-size:13px">Haut</button><button class="btn btn-g" data-try="b" style="padding:0 8px;font-size:13px">Bas</button></div></div></div>`;
+}
+
+/* ================= profile ================= */
+function renderProfile(){
+  const top = [...S.items].filter(i => i.cat !== 'Parfums').sort((a,b) => b.wear - a.wear).slice(0,6);
+  const likes = Object.values(S.liked).filter(Boolean).length, rs = Object.entries(S.reasons);
+  const tr = [['Formalité','Plutôt habillé',62],['Chaleur','Frileux·se',70],['Coupes','Droites & nettes',80],['Couleurs','Neutres + une touche',74]];
+  const T = (k,b,s) => `<div class="tg"><div><b>${b}</b><span>${s}</span></div><button class="sw" role="switch" aria-checked="${S.priv[k]}" data-priv="${k}" aria-label="${b}"></button></div>`;
+  $('#profile').innerHTML = `
+   <div class="pro"><div class="avatar">C</div><div><p class="eyebrow" style="margin:0">Profil d'exemple</p><h2 class="h1" style="font-size:23px">Camille</h2><p class="small mute" style="margin:0">${S.items.length} pièces · ${S.hist.length} tenues portées · ${likes} j'aime</p></div></div>
+   <div class="card glass"><div class="row between"><h3 class="h2">Style DNA</h3><span class="ptag pt-2">Appris de tes retours</span></div>
+    <p class="small mute" style="margin:10px 0 6px">Tes couleurs les plus portées</p><div class="pal">${top.map(i => `<i title="${esc(i.color)}" style="background:${i.hex}"></i>`).join('')}</div>
+    <div style="display:grid;gap:12px;margin-top:14px">${tr.map(([a,b,v]) => `<div class="trait"><div class="row"><span>${a}</span><span class="mute" style="font-size:12px">${b}</span></div><div class="bar2"><i style="width:${v}%"></i></div></div>`).join('')}</div>
+    ${rs.length?`<p class="small mute" style="margin:12px 0 0">Refus enregistrés : ${rs.map(([k,v]) => `${esc(k)} (${v})`).join(' · ')}</p>`:''}</div>
+   <div class="card glass"><div class="row between" style="margin-bottom:10px"><h3 class="h2">Historique des tenues</h3><span class="ptag pt-3">Outfit history</span></div>
+    <div class="hist">${S.hist.slice(0,5).map(h => `<div><div><b>${esc(h.t)}</b><br><span>${esc(h.o)}</span></div><span>${esc(h.d)}</span></div>`).join('')}</div></div>
+   <div class="card glass"><div class="row between"><h3 class="h2">Vie privée & données</h3><span class="ptag pt-mvp">${ic('shield',13)} RGPD</span></div>
+    ${T('agenda','Agenda connecté','Uniquement sur consentement, révocable')}${T('loc','Localisation pour la météo','Ville seulement, jamais l\'adresse')}${T('enc','Photos chiffrées','Stockage sécurisé des images')}${T('off','Dressing hors connexion','Consultable sans réseau')}
+    <div class="grid2" style="margin-top:12px"><button class="btn btn-g" id="bExport" style="font-size:13px">Exporter mes données</button><button class="btn btn-g" id="bWipe" style="font-size:13px;color:var(--rose)">Tout supprimer</button></div></div>`;
+}
+
+/* ================= shell ================= */
+const TABS = [['today','spark',"Aujourd'hui"],['dressing','hanger','Dressing'],['add'],['assistant','bag','Assistant'],['profile','user','Profil']];
+function renderNav(){
+  $('#nav').innerHTML = TABS.map(([k,i,l]) => k === 'add' ? `<button class="fab" id="bAdd" aria-label="Ajouter une pièce">${ic('plus',26)}</button>` :
+    `<button class="t ${S.tab===k?'on':''}" data-tab="${k}" aria-current="${S.tab===k?'page':'false'}"><span class="pill">${ic(i,21)}</span>${l}</button>`).join('');
+}
+function renderOcc(){
+  const k = OCC.indexOf(S.occ);
+  $('#occSeg').innerHTML = `<span class="knob" style="width:calc(25% - 2px);transform:translateX(${k*100}%)"></span>` + OCC.map(o => `<button role="radio" aria-checked="${S.occ===o}" class="${S.occ===o?'on':''}" data-occ="${o}">${o}</button>`).join('');
+}
+function renderWx(){
+  $('#wx').innerHTML = `<div class="art"><svg viewBox="0 0 112 90" width="112" height="90"><g class="sunr"><circle cx="72" cy="34" r="17" fill="#F6D9A8"/>${Array.from({length:8},(_,k)=>`<path d="M72 6v6" stroke="#F6D9A8" stroke-width="3" stroke-linecap="round" transform="rotate(${k*45} 72 34)"/>`).join('')}</g><g class="cl1"><path d="M20 66a14 14 0 0 1 4-27 20 20 0 0 1 38-3 15 15 0 0 1 14 30z" fill="#fff" opacity=".95"/></g><g class="cl2"><path d="M60 78a10 10 0 0 1 3-19 14 14 0 0 1 26-2 11 11 0 0 1 10 21z" fill="#fff" opacity=".7"/></g></svg></div>
+   <div class="row" style="gap:6px;font-weight:600;font-size:13.5px">${ic('pin',15)} Strasbourg</div><div class="deg">14°</div><div style="font-size:13.5px;opacity:.9;font-weight:500">Nuageux · ressenti 12° · pluie 10 %</div>
+   <div class="hr">${[['9h','11°'],['12h','14°'],['15h','15°'],['18h','11°']].map(([h,t]) => `<div>${h}<br><b style="font-size:14px">${t}</b></div>`).join('')}</div>`;
+}
+function go(tab){
+  if (tab === 'add'){ renderAdd(); openSheet('add'); note('add'); return; }
+  S.tab = tab;
+  document.querySelectorAll('.pg').forEach(p => p.classList.toggle('on', p.id === 'pg-' + tab));
+  $('#view').scrollTop = 0; renderNav();
+  note(tab === 'assistant' ? S.tool : tab);
+}
+function note(k){
+  S.note = k; const n = NOTES[k];
+  $('#notes').innerHTML = `<span class="ph-badge">${n.ph}</span><h2 class="serif">${n.t}</h2>
+   <dl><div><dt>Ce que l'écran montre</dt><dd>${n.what}</dd></div><div><dt>Hypothèse testée</dt><dd>${n.hyp}</dd></div><div><dt>Indicateur</dt><dd>${n.kpi}</dd></div><div><dt>À essayer</dt><dd>${n.try}</dd></div></dl>
+   <p class="foot">Données d'exemple pour la démonstration. Les indicateurs sont proposés, pas encore observés.</p>`;
+  $('#path').innerHTML = PATH.map(([k2,l,p],j) => `<button class="${k2===k?'on':''}" data-path="${k2}"><span class="n">${j+1}</span>${l}<span class="ph">${p}</span></button>`).join('');
+}
+function goPath(k){
+  closeSheets();
+  if (k === 'add') return go('add');
+  if (['shopping','travel','pinterest','tryon'].includes(k)){ S.tool = k; renderAssistant(); return go('assistant'); }
+  go(k);
+}
+let tT;
+function toast(msg, icon='spark', act, cb){
+  const t = $('#toast'), b = $('#tBtn');
+  $('#tIcon').innerHTML = `<span style="color:var(--sand)">${ic(icon,18)}</span>`; $('#tMsg').textContent = msg; $('#sr').textContent = msg;
+  b.hidden = !act; if (act){ b.textContent = act; b.onclick = () => { t.classList.remove('on'); cb(); }; }
+  t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 4600);
+}
+function setStatus(id, v){
+  const i = byId(id); if (!i) return; i.status = v; renderAll(); openItem(id);
+  toast(`« ${i.name} » : ${SL[v]||v}. Tes tenues sont à jour.`, v === 'Disponible' ? 'check' : 'drop');
+}
+function renderAll(){ renderToday(); renderDressing(); renderAssistant(); renderProfile(); }
+
+/* ================= events ================= */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-close]'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) return go(d.tab);
+  if (d.path) return goPath(d.path);
+  if (t.id === 'bAdd') return go('add');
+  if (d.close !== undefined) return closeSheets();
+  if (d.item) return openItem(d.item);
+  if (d.occ){ S.occ = d.occ; S.idx = 0; renderOcc(); return renderToday(); }
+  if (d.go){ S.idx = +d.go; return renderToday(); }
+  if (d.reason){ S.reasons[d.reason] = (S.reasons[d.reason]||0) + 1; closeSheets(); renderProfile(); return toast('Merci ! Motif enregistré, voici une autre proposition.','spark'); }
+  if (d.status) return setStatus(d.id, d.status);
+  if (d.del){ const k = S.items.findIndex(i => i.id === d.del), it = S.items[k]; S.items.splice(k,1); closeSheets(); renderAll(); return toast(`« ${it.name} » et sa photo supprimées.`,'trash','Annuler', () => { S.items.splice(k,0,it); renderAll(); }); }
+  if (d.cat){ S.cat = d.cat; return renderDressing(); }
+  if (d.st){ S.st = d.st; return renderDressing(); }
+  if (d.add) return runAdd(d.add);
+  if (d.tool){ S.tool = d.tool; renderAssistant(); return note(d.tool); }
+  if (d.dest){ S.dest = +d.dest; return travel(); }
+  if (d.days){ S.days = +d.days; return travel(); }
+  if (d.try){ S.try[d.try]++; return tryon(); }
+  if (d.priv){ S.priv[d.priv] = !S.priv[d.priv]; renderProfile(); renderToday(); return toast(S.priv[d.priv] ? 'Autorisation activée.' : 'Autorisation retirée. Les données associées ne sont plus utilisées.','shield'); }
+  const id = t.id;
+  if (id === 'bYes') return fling('r');
+  if (id === 'bNo') return fling('l');
+  if (id === 'bWear') return wear();
+  if (id === 'bClean'){ byId('blazer').status = 'Disponible'; renderAll(); return toast('Blazer marine prêt pour lundi.','check'); }
+  if (id === 'bUnder'){ S.under = !S.under; return renderDressing(); }
+  if (id === 'bScan'){ S.scan = (S.scan+1) % SCANS.length; return shop(); }
+  if (id === 'bPin'){ S.pin = (S.pin+1) % PINS.length; return pin(); }
+  if (id === 'bRecreate') return toast('Look ajouté à tes propositions de la semaine.','pin');
+  if (id === 'bBell') return toast('1 rappel : blazer marine au lavage avant lundi.','bell');
+  if (id === 'bExport') return toast('Export prêt : pièces, préférences et historique (démo).','shield');
+  if (id === 'bWipe') return toast('En vrai, une confirmation serait demandée avant toute suppression définitive.','shield');
+  if (id === 'bFont'){ const on = $('#phone').classList.toggle('big'); t.textContent = 'Texte : ' + (on ? 'grand' : 'normal'); t.setAttribute('aria-pressed', on); return; }
+  if (id === 'bReset'){ fresh(); $('#q').value = ''; $('#phone').classList.remove('big'); closeSheets(); renderOcc(); renderAll(); go('today'); return toast('Démo réinitialisée.','spark'); }
+});
+$('#scrim').addEventListener('click', closeSheets);
+$('#q').addEventListener('input', renderDressing);
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.pack){ S.packed[t.dataset.pack] = t.checked; travel(); }
+  if (t.dataset.kg){ const v = parseFloat(t.value); if (v > 0){ byId(t.dataset.kg).kg = v; travel(); } }
+  if (t.id === 'eCat'){ const i = byId(t.dataset.id); i.cat = t.value; renderAll(); toast(`Catégorie corrigée : ${t.value}.`,'check'); }
+  if (t.id === 'file' && t.files[0]){ const r = new FileReader(); r.onload = () => runAdd('single', r.result); r.readAsDataURL(t.files[0]); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'mx'){ S.max = +e.target.value; travel(); const m = $('#mx'); m.focus(); } });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'fAdd') return; e.preventDefault();
+  const name = $('#nName').value.trim() || 'Nouvelle pièce', cat = $('#nCat').value;
+  const svg = {Hauts:'sweater',Bas:'trousers',Vestes:'jacket',Chaussures:'shoes',Accessoires:'bag',Parfums:'perfume'}[cat];
+  S.items.unshift({id:'u'+Date.now(),name,cat,color:'Bleu ardoise',hex:'#58728A',svg,season:'Toutes saisons',status:'Disponible',wear:0,last:'Nouveau',price:75,kg:parseFloat($('#nKg').value)||.4,photo:e.target.dataset.photo||null});
+  closeSheets(); S.cat = 'Tout'; S.st = 'Tous'; go('dressing'); renderAll(); toast(`« ${name} » ajouté à ton dressing.`,'spark');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheets();
+  if (S.tab === 'today' && !$('#scrim').classList.contains('on') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+    if (e.key === 'ArrowRight'){ const n = outfits().length; if (n){ S.idx = (S.idx+1)%n; renderToday(); } }
+    if (e.key === 'ArrowLeft'){ const n = outfits().length; if (n){ S.idx = (S.idx-1+n)%n; renderToday(); } }
+  }
+});
+
+/* ================= boot ================= */
+$('#logoA').innerHTML = LOGO(26); $('#logoB').innerHTML = LOGO(24);
+$('#iBell').innerHTML = ic('bell',21); $('#iSearch').innerHTML = ic('search',18);
+$('#sbIcons').innerHTML = ic('wifi',16) + ic('bat',22);
+$('#bNo').innerHTML = ic('x',24); $('#bYes').innerHTML = ic('heart',24);
+renderNo(); renderWx(); renderOcc(); renderNav(); renderAll(); note('today');
+const sp = $('#splash'), hide = () => sp.classList.add('out');
+sp.addEventListener('click', hide); setTimeout(hide, 2300);
+}
+</script>
+</body>
+</html>
